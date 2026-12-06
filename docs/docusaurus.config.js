@@ -21,6 +21,26 @@ const config = {
 
   i18n: {defaultLocale: 'en', locales: ['en']},
 
+  plugins: [
+    [
+      './kit/plugin.js',
+      {
+        menuUrl: 'https://beetlebug.org/mod_dims/',
+        glyph: 'md',
+        name: 'mod_dims',
+        links: [
+          {href: '/', label: 'Docs', keep: true},
+          {href: '/endpoints/', label: 'Endpoints'},
+          {href: '/operations/', label: 'Operations'},
+          {href: 'https://github.com/beetlebugorg/mod_dims', label: 'GitHub'},
+        ],
+        sibs: [
+          {href: 'https://beetlebug.org/go-dims/', label: 'go-dims'},
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
@@ -40,6 +60,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      colorMode: {respectPrefersColorScheme: true},
       navbar: {
         title: 'mod_dims',
         items: [

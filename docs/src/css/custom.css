@@ -18,3 +18,81 @@
   --ifm-color-primary-lighter: #8bc7f3;
   --ifm-color-primary-lightest: #b3daf8;
 }
+
+/* The kit colors of mod_dims: the blue of the docs. */
+:root {
+  --accent: #2b6cb0;
+  --accent-strong: #1e4a79;
+  --accent-soft: #e1ebf5;
+  --tok-kw: #2b6cb0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #63b3ed;
+    --accent-strong: #b3daf8;
+    --accent-soft: #1c2a3a;
+    --tok-kw: #63b3ed;
+  }
+}
+:root[data-theme="dark"] {
+  --accent: #63b3ed;
+  --accent-strong: #b3daf8;
+  --accent-soft: #1c2a3a;
+  --tok-kw: #63b3ed;
+}
+
+/* The beetlebug site kit. bb.css has the header, the fonts, and the color
+   tokens. Docusaurus takes its page colors and fonts from the tokens. */
+:root {
+  --ifm-background-color: var(--bg);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-font-color-base: var(--text);
+  --ifm-font-family-base: var(--sans);
+  --ifm-heading-font-family: var(--head);
+  --ifm-font-family-monospace: var(--mono);
+  --ifm-navbar-height: 61px;
+}
+
+/* The docs menu for a small screen, below the kit header. On a large
+   screen the bar is hidden, with the height of the kit header for the
+   table of contents. */
+.navbar.bb-docbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 61px;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+  box-shadow: none;
+}
+.bb-docbar__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: 600 15px/1 var(--head);
+  cursor: pointer;
+}
+.bb-docbar__toggle:hover { color: var(--text); }
+@media (max-width: 996px) {
+  .navbar.bb-docbar {
+    display: block;
+    position: sticky;
+    top: 61px;
+    z-index: 40;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  /* The open docs menu covers the kit header. */
+  .navbar.bb-docbar.navbar-sidebar--show { z-index: 60; }
+}
