@@ -1,9 +1,13 @@
 // The header of the beetlebug site kit, on each page of the site.
 //
 // kit/bb-header.html and kit/bb-head.html are copies of the kit files
-// of beetlebug.org, with no change. This plugin fills the placeholders of
-// the header and puts it at the start of <body>, outside the React root,
-// so React never renders it again and bb.js keeps its theme button.
+// of beetlebug.org, with no change. The project menu comes from
+// beetlebug.org/kit/menu.html at run time: bb-head.html loads menu.js.
+// The header keeps a short menu for a page with no script: the home link
+// and the line of this site (the option "menu"). This plugin fills the
+// placeholders of the header and puts it at the start of <body>, outside
+// the React root, so React never renders it again and bb.js keeps its
+// theme button.
 //
 // The theme: the kit keeps the choice (Auto, Light, Dark) in the
 // localStorage key "beetlebug-theme" and has no data-theme on <html> for
@@ -20,15 +24,15 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 
 export default function kitPlugin(context, options) {
   const {baseUrl} = context.siteConfig;
-  const {menuUrl, glyph, name, links = [], sibs = []} = options;
+  const {menu, glyph, name, links = [], sibs = []} = options;
   const url = (href) => (/^https?:/.test(href) ? href : baseUrl + href.replace(/^\//, ''));
   const link = (l) => `<a${l.keep ? ' class="bb-keep"' : ''} href="${esc(url(l.href))}">${esc(l.label)}</a>`;
   const sib = (l) => `<a class="bb-sib" href="${esc(url(l.href))}">${esc(l.label)}</a>`;
-  const menuLink = `<a href="${menuUrl}">`;
-  const template = here('bb-header.html');
-  if (!template.includes(menuLink)) throw new Error(`kit: no menu link ${menuUrl}`);
-  const header = template
-    .replace(menuLink, `<a href="${menuUrl}" aria-current="page">`)
+  // The line of this site in menu.html, with aria-current.
+  const self = `<a href="${esc(menu.url)}" aria-current="page"><span class="bb-glyph">${esc(menu.glyph)}</span>` +
+    `<span class="bb-name">${esc(menu.name)}</span><small>${esc(menu.note)}</small></a>`;
+  const header = here('bb-header.html')
+    .replace('{{SELF}}', self)
     .replace('{{HERE_URL}}', esc(baseUrl))
     .replace('{{GLYPH}}', esc(glyph))
     .replace('{{HERE_NAME}}', esc(name))
