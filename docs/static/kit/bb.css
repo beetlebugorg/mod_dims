@@ -35,7 +35,19 @@
   --head: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  --wrap: 1180px;
+  /* The sizes. Each site uses these, so that a click from one site to the
+     next moves nothing: the header, the left edge and the width of the
+     frame, the width of the text, and the type scale stay the same. */
+  --wrap: 1180px;                         /* the frame, with the gutters */
+  --gutter: clamp(16px, 4vw, 24px);       /* the side margin of the frame */
+  --measure: 41rem;                       /* the width of a column of text */
+  --header-h: 61px;                       /* the header, with its border */
+  --fs-body: 16px;
+  --lh-body: 1.6;
+  --fs-h1: clamp(2rem, 5vw, 3.2rem);
+  --fs-h2: clamp(1.4rem, 3vw, 1.9rem);
+  --fs-h3: 1.15rem;
+  --lh-head: 1.2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -100,12 +112,14 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.62 var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent); text-underline-offset: .18em; }

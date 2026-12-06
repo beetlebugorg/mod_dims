@@ -96,3 +96,44 @@
   /* The open docs menu covers the kit header. */
   .navbar.bb-docbar.navbar-sidebar--show { z-index: 60; }
 }
+
+/* The sizes of the site kit (bb.css): the frame, the text column, and the
+   type scale are the same on each beetlebug site. The frame has a max
+   width and side gutters. The docs menu is inside the frame, with its text
+   at the left edge of the frame. */
+html:root {
+  --ifm-font-size-base: var(--fs-body);
+  --ifm-line-height-base: var(--lh-body);
+  --ifm-heading-line-height: var(--lh-head);
+  --ifm-h1-font-size: var(--fs-h1);
+  --ifm-h2-font-size: var(--fs-h2);
+  --ifm-h3-font-size: var(--fs-h3);
+  --doc-sidebar-width: 240px;
+}
+html .markdown h1:first-child { --ifm-h1-font-size: var(--fs-h1); }
+html .markdown > h2 { --ifm-h2-font-size: var(--fs-h2); }
+html .markdown > h3 { --ifm-h3-font-size: var(--fs-h3); }
+.main-wrapper {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.theme-doc-markdown { max-width: var(--measure); }
+@media (min-width: 997px) {
+  /* The menu links have 20 px of padding: the menu starts 20 px into the
+     gutter, and the main column takes the rest of the frame. */
+  .theme-doc-sidebar-container { margin-left: -20px; }
+  [class*="docMainContainer"] { max-width: none; }
+  /* The text column has the measure. The table of contents takes the rest. */
+  .row > .col[class*="docItemCol"] {
+    flex: 0 1 calc(var(--measure) + 2 * var(--ifm-spacing-horizontal));
+    max-width: none !important;
+    min-width: 0;
+  }
+  .row > [class*="docItemCol"] + .col { flex: 1 0 200px; max-width: none; }
+}
+@media (max-width: 996px) {
+  /* The frame has the gutters: the page column has none of its own. */
+  .main-wrapper .container { padding-left: 0; padding-right: 0; }
+}
