@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>Page not found</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem}</style>
+<style>
+html{background:#f8f4ea;color:#2a2721;color-scheme:light dark}
+@media (prefers-color-scheme:dark){html{background:#1a1915;color:#e4ddcd}}
+html[data-theme=light]{background:#f8f4ea;color:#2a2721;color-scheme:light}
+html[data-theme=dark]{background:#1a1915;color:#e4ddcd;color-scheme:dark}
+body{background:inherit;color:inherit;font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem}
+a{color:#1f3a6e}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) a{color:#a9c1ee}}
+html[data-theme=dark] a{color:#a9c1ee}
+#nf{visibility:hidden}
+#nf.show{visibility:visible}
+</style>
+<script>try{var t=localStorage.getItem("beetlebug-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div id="nf">
@@ -13,9 +26,10 @@
 <p>This page does not exist.</p>
 <p><a href="https://beetlebug.org/">Go to beetlebug.org</a><span id="nf-home"></span></p>
 </div>
-<noscript><p>Page not found. <a href="https://beetlebug.org/">beetlebug.org</a></p></noscript>
+<noscript><style>#nf{visibility:visible}</style><p>Page not found. <a href="https://beetlebug.org/">beetlebug.org</a></p></noscript>
 <script>
 (function () {
+  var nf = document.getElementById("nf");
   var seg = location.pathname.split("/")[1];
   if (seg && seg.indexOf(".") < 0) {
     var a = document.createElement("a");
@@ -25,10 +39,29 @@
     h.appendChild(document.createTextNode(" or the "));
     h.appendChild(a);
   }
+  var done = false;
+  function show() { if (!done) nf.className = "show"; }
+  var timer = setTimeout(show, 2000);
+  function css(t) {
+    var doc = new DOMParser().parseFromString(t, "text/html");
+    var links = doc.querySelectorAll('link[rel~="stylesheet"]');
+    return Promise.all(Array.prototype.map.call(links, function (l) {
+      return new Promise(function (ok) {
+        var n = document.createElement("link");
+        n.rel = "stylesheet";
+        n.href = new URL(l.getAttribute("href"), "/404.html").href;
+        n.onload = n.onerror = function () { ok(); };
+        document.head.appendChild(n);
+      });
+    }));
+  }
   fetch("/404.html", { credentials: "omit" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (t) { document.open(); document.write(t); document.close(); })
-    .catch(function () {});
+    .then(function (t) {
+      return Promise.race([css(t), new Promise(function (ok) { setTimeout(ok, 2000); })])
+        .then(function () { done = true; clearTimeout(timer); document.open(); document.write(t); document.close(); });
+    })
+    .catch(show);
 })();
 </script>
 </body>
