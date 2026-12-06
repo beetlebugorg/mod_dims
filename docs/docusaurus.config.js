@@ -25,7 +25,7 @@ const config = {
     [
       './kit/plugin.js',
       {
-        menuUrl: 'https://beetlebug.org/mod_dims/',
+        menu: {url: 'https://beetlebug.org/mod_dims/', glyph: 'md', name: 'mod_dims', note: 'Image module for Apache'},
         glyph: 'md',
         name: 'mod_dims',
         links: [
