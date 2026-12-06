@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem}</style>
+</head>
+<body>
+<div id="nf">
+<h1>Page not found</h1>
+<p>This page does not exist.</p>
+<p><a href="https://beetlebug.org/">Go to beetlebug.org</a><span id="nf-home"></span></p>
+</div>
+<noscript><p>Page not found. <a href="https://beetlebug.org/">beetlebug.org</a></p></noscript>
+<script>
+(function () {
+  var seg = location.pathname.split("/")[1];
+  if (seg && seg.indexOf(".") < 0) {
+    var a = document.createElement("a");
+    a.href = "/" + seg + "/";
+    a.textContent = "project home";
+    var h = document.getElementById("nf-home");
+    h.appendChild(document.createTextNode(" or the "));
+    h.appendChild(a);
+  }
+  fetch("/404.html", { credentials: "omit" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (t) { document.open(); document.write(t); document.close(); })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
