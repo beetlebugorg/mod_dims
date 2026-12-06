@@ -118,6 +118,8 @@ h1, h2, h3, h4 { font-family: var(--head); }
   position: sticky; top: 0; z-index: 50;
   background: var(--bg);
   border-bottom: 1px solid var(--line-strong);
+  /* The header has its own font and size, whatever the body of the page uses. */
+  font: 16px/1.4 var(--sans);
 }
 .bb-wrap { display: flex; align-items: center; gap: 16px; height: 60px; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 .bb-sep { color: var(--text-3); font-size: 13px; margin-left: -4px; }
@@ -125,7 +127,7 @@ h1, h2, h3, h4 { font-family: var(--head); }
 .bb-logo:hover { color: var(--text); }
 .bb-glyph { width: 34px; height: 26px; border-radius: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 600 13px/1 var(--mono); }
 .bb-links { margin-left: auto; display: flex; gap: 4px; align-items: center; }
-.bb-links a { color: var(--text-2); text-decoration: none; padding: 8px 9px; border-radius: 0; font: 600 17px/1 var(--head); font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.bb-links a { white-space: nowrap; color: var(--text-2); text-decoration: none; padding: 8px 9px; border-radius: 0; font: 600 17px/1 var(--head); font-variant-caps: all-small-caps; letter-spacing: .06em; }
 .bb-links a:hover { color: var(--text); background: var(--bg-soft); }
 .bb-links a[aria-current] { color: var(--text); background: none; box-shadow: inset 0 -2px var(--text); }
 .bb-links .bb-sib { display: inline-flex; gap: 6px; align-items: center; }
